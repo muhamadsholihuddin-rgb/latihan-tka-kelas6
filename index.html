@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan TKA Kelas 6 — Latihan Soal Bahasa Indonesia &amp; Matematika</title>
+<meta name="description" content="Latihan TKA Kelas 6: latihan soal Bahasa Indonesia dan Matematika kelas 6 per topik dengan pembahasan dan analisis skor.">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--utama:#2563eb;--utama-gelap:#1d4ed8;--latar:#eff6ff;--kartu:#ffffff;--teks:#1e293b;--redup:#64748b;--garis:#dbeafe;--benar:#16a34a;--salah:#dc2626;--kuning:#d97706}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--latar);color:var(--teks)}
+main{max-width:560px;margin:0 auto;padding:16px 14px 48px}
+header{text-align:center;padding:18px 8px 6px}
+h1{font-size:26px;margin:0 0 4px;color:var(--utama-gelap)}
+.sub{color:var(--redup);margin:0;font-size:14px}
+.badge{display:inline-block;background:var(--utama);color:#fff;font-weight:700;border-radius:999px;padding:3px 12px;font-size:13px;margin-top:8px}
+.card{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(30,41,59,.06)}
+.fakta{background:#dbeafe;border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0}
+.mapel-row{display:flex;gap:8px;margin:12px 0}
+.mapel-btn{flex:1;padding:12px;border:2px solid var(--utama);background:#fff;color:var(--utama-gelap);border-radius:12px;font-weight:700;font-size:15px;cursor:pointer}
+.mapel-btn.aktif{background:var(--utama);color:#fff}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:12px;background:var(--utama);color:#fff;font-weight:700;font-size:15px;cursor:pointer;margin:8px 0}
+.btn:active{background:var(--utama-gelap)}
+.btn.sekunder{background:#fff;color:var(--utama-gelap);border:2px solid var(--utama)}
+.topik{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--garis);border-radius:12px;padding:14px;margin:8px 0;cursor:pointer;font-size:15px}
+.topik b{display:block;font-size:15px}
+.topik .kecil{color:var(--redup);font-size:13px}
+.pil{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pil.gratis{background:#dcfce7;color:#166534}
+.pil.kunci{background:#fef3c7;color:#92400e}
+.bar{height:8px;background:#e2e8f0;border-radius:99px;margin-top:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--benar)}
+.bar>i.sedang{background:var(--kuning)} .bar>i.rendah{background:var(--salah)}
+input[type=text]{width:100%;padding:12px;border:2px solid var(--garis);border-radius:12px;font-size:15px;text-transform:uppercase}
+.pesan{font-size:14px;margin-top:8px;min-height:18px}
+.pesan.ok{color:var(--benar)} .pesan.gagal{color:var(--salah)}
+.soal-teks{font-size:17px;line-height:1.55;margin:10px 0}
+.opsi{display:block;width:100%;text-align:left;padding:13px;border:2px solid var(--garis);border-radius:12px;background:#fff;font-size:15px;margin:8px 0;cursor:pointer}
+.opsi.benar{border-color:var(--benar);background:#f0fdf4}
+.opsi.salah{border-color:var(--salah);background:#fef2f2}
+.bahas{background:#f8fafc;border-left:4px solid var(--utama);padding:10px 12px;border-radius:8px;font-size:14px;margin:10px 0}
+.progres-teks{color:var(--redup);font-size:13px}
+.skor-besar{font-size:44px;font-weight:800;color:var(--utama-gelap);text-align:center;margin:8px 0}
+.review{font-size:14px;border-top:1px solid var(--garis);padding:10px 0}
+.note{color:var(--redup);font-size:13px;line-height:1.5}
+a.beli{display:block;text-align:center;background:#16a34a;color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:14px;margin:10px 0;font-size:16px}
+.harga{text-align:center;font-size:15px}
+.harga b{font-size:20px;color:var(--utama-gelap)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Latihan TKA Kelas 6</h1>
+<p class="sub">Latihan soal Bahasa Indonesia &amp; Matematika per topik, lengkap dengan pembahasan</p>
+<span class="badge">Kelas 6 SD</span>
+</header>
+<div id="app"></div>
+<p class="note">Latihan mandiri untuk siswa kelas 6. Aplikasi ini bukan soal resmi TKA dan tidak menjanjikan hasil tertentu. Progres tersimpan di perangkat ini, tanpa akun.</p>
+</main>
+<script>
+const DATA = {"soal": [{"mapel": "Bahasa Indonesia", "topik": "Memahami Isi Bacaan", "soal": "Bacaan: “Setiap pagi, Sari membantu ibunya menyapu halaman. Setelah itu, ia berangkat ke sekolah berjalan kaki bersama teman-temannya.” Ide pokok bacaan tersebut adalah …", "pilihan": ["Kegiatan Sari setiap pagi sebelum berangkat ke sekolah", "Sari rajin belajar di sekolah", "Ibu Sari menyapu halaman setiap pagi", "Sari berjalan kaki ke pasar bersama ibu"], "jawaban": 0, "pembahasan": "Bacaan menceritakan kegiatan Sari pada pagi hari sebelum berangkat ke sekolah.", "id": "S001"}, {"mapel": "Bahasa Indonesia", "topik": "Memahami Isi Bacaan", "soal": "Bacaan: “Pohon mangga di belakang rumah Dina berbuah lebat tahun ini. Buahnya manis dan besar-besar. Dina membagikan mangga itu kepada para tetangga.” Informasi yang sesuai dengan bacaan adalah …", "pilihan": ["Pohon mangga Dina baru ditanam tahun ini", "Dina membagikan mangga kepada tetangga", "Buah mangga Dina asam dan kecil", "Tetangga memberikan mangga kepada Dina"], "jawaban": 1, "pembahasan": "Kalimat terakhir bacaan menyatakan Dina membagikan mangga kepada tetangga.", "id": "S002"}, {"mapel": "Bahasa Indonesia", "topik": "Memahami Isi Bacaan", "soal": "Bacaan: “Rudi berlatih menari setiap sore di balai desa. Ia ingin tampil pada pentas seni sekolah bulan depan.” Tujuan Rudi berlatih menari adalah …", "pilihan": ["menjadi guru tari di balai desa", "mengisi waktu libur sekolah", "tampil pada pentas seni sekolah", "mengajar teman-temannya menari"], "jawaban": 2, "pembahasan": "Rudi berlatih karena ingin tampil pada pentas seni sekolah.", "id": "S003"}, {"mapel": "Bahasa Indonesia", "topik": "Memahami Isi Bacaan", "soal": "Bacaan: “Warga menampung air hujan dalam bak besar. Air itu digunakan untuk menyiram tanaman ketika musim kemarau tiba.” Manfaat menampung air hujan menurut bacaan adalah …", "pilihan": ["untuk membuat bak besar", "untuk diminum setiap hari", "untuk mencuci kendaraan warga", "untuk menyiram tanaman saat musim kemarau"], "jawaban": 3, "pembahasan": "Air tampungan digunakan untuk menyiram tanaman saat musim kemarau.", "id": "S004"}, {"mapel": "Bahasa Indonesia", "topik": "Memahami Isi Bacaan", "soal": "Bacaan: “Kucing itu bersembunyi di bawah meja. Ekornya bergoyang pelan. Matanya menatap tikus yang lewat di depannya.” Kucing dalam bacaan sedang …", "pilihan": ["mengintai tikus", "tidur di bawah meja", "mengejar ekornya sendiri", "takut melihat tikus"], "jawaban": 0, "pembahasan": "Kucing bersembunyi sambil menatap tikus, artinya ia sedang mengintai.", "id": "S005"}, {"mapel": "Bahasa Indonesia", "topik": "Memahami Isi Bacaan", "soal": "Bacaan: “Perpustakaan sekolah buka setiap Senin sampai Jumat. Siswa dapat meminjam buku selama satu minggu.” Kesimpulan bacaan tersebut adalah …", "pilihan": ["Perpustakaan buka setiap hari termasuk Minggu", "Siswa dapat meminjam buku perpustakaan selama seminggu pada hari sekolah", "Buku hanya boleh dibaca di perpustakaan", "Siswa meminjam buku selama satu bulan"], "jawaban": 1, "pembahasan": "Perpustakaan buka Senin–Jumat dan peminjaman berlaku satu minggu.", "id": "S006"}, {"mapel": "Bahasa Indonesia", "topik": "Memahami Isi Bacaan", "soal": "Bacaan: “Bima selalu membawa bekal dari rumah. Ia tidak membeli jajanan di kantin. Uang sakunya ditabung untuk membeli buku.” Sifat Bima adalah …", "pilihan": ["boros", "pemalas", "hemat", "penakut"], "jawaban": 2, "pembahasan": "Bima menabung uang saku dan membawa bekal, menunjukkan sifat hemat.", "id": "S007"}, {"mapel": "Bahasa Indonesia", "topik": "Memahami Isi Bacaan", "soal": "Bacaan: “Gunung itu terlihat hijau dari kejauhan. Di lerengnya terdapat kebun teh yang luas. Udara di sana terasa sejuk.” Bacaan tersebut menggambarkan …", "pilihan": ["kesibukan warga di gunung", "bahaya mendaki gunung", "kegiatan menanam teh", "keindahan dan kesejukan gunung"], "jawaban": 3, "pembahasan": "Bacaan menggambarkan gunung yang hijau dan sejuk.", "id": "S008"}, {"mapel": "Bahasa Indonesia", "topik": "Memahami Isi Bacaan", "soal": "Bacaan: “Ibu guru meminta siswa mengumpulkan tugas besok pagi. Tugas itu dikerjakan di buku latihan.” Hal yang harus dilakukan siswa adalah …", "pilihan": ["mengumpulkan tugas besok pagi", "mengerjakan tugas di papan tulis", "mengumpulkan tugas minggu depan", "meminta tugas baru kepada guru"], "jawaban": 0, "pembahasan": "Ibu guru meminta tugas dikumpulkan besok pagi.", "id": "S009"}, {"mapel": "Bahasa Indonesia", "topik": "Kosakata: Sinonim, Antonim & Makna", "soal": "Sinonim kata “gembira” adalah …", "pilihan": ["sedih", "senang", "marah", "lelah"], "jawaban": 1, "pembahasan": "Gembira bersinonim dengan senang.", "id": "S010"}, {"mapel": "Bahasa Indonesia", "topik": "Kosakata: Sinonim, Antonim & Makna", "soal": "Antonim kata “tinggi” adalah …", "pilihan": ["besar", "panjang", "rendah", "jauh"], "jawaban": 2, "pembahasan": "Lawan kata tinggi adalah rendah.", "id": "S011"}, {"mapel": "Bahasa Indonesia", "topik": "Kosakata: Sinonim, Antonim & Makna", "soal": "Sinonim kata “cepat” adalah …", "pilihan": ["lambat", "pelan", "diam", "lekas"], "jawaban": 3, "pembahasan": "Cepat bersinonim dengan lekas.", "id": "S012"}, {"mapel": "Bahasa Indonesia", "topik": "Kosakata: Sinonim, Antonim & Makna", "soal": "Kata “berlabuh” bermakna …", "pilihan": ["kapal berhenti dan sandar di pelabuhan", "kapal berlayar ke tengah laut", "kapal tenggelam di laut", "kapal dibuat di galangan"], "jawaban": 0, "pembahasan": "Berlabuh berarti kapal berhenti dan sandar di pelabuhan.", "id": "S013"}, {"mapel": "Bahasa Indonesia", "topik": "Kosakata: Sinonim, Antonim & Makna", "soal": "Antonim kata “rajin” adalah …", "pilihan": ["tekun", "malas", "giat", "semangat"], "jawaban": 1, "pembahasan": "Lawan kata rajin adalah malas.", "id": "S014"}, {"mapel": "Bahasa Indonesia", "topik": "Kosakata: Sinonim, Antonim & Makna", "soal": "Kata “berani” bermakna …", "pilihan": ["mudah menyerah", "suka marah-marah", "tidak merasa takut", "pandai berbohong"], "jawaban": 2, "pembahasan": "Berani berarti tidak merasa takut menghadapi sesuatu.", "id": "S015"}, {"mapel": "Bahasa Indonesia", "topik": "Kosakata: Sinonim, Antonim & Makna", "soal": "“Hutan lindung” adalah hutan yang …", "pilihan": ["ditebang untuk lahan pertanian", "dijadikan tempat berburu", "ditanami pohon buah saja", "dilindungi agar tetap lestari"], "jawaban": 3, "pembahasan": "Hutan lindung dijaga dan dilindungi agar tetap lestari.", "id": "S016"}, {"mapel": "Bahasa Indonesia", "topik": "Kosakata: Sinonim, Antonim & Makna", "soal": "Antonim kata “terang” adalah …", "pilihan": ["gelap", "cerah", "jelas", "bersih"], "jawaban": 0, "pembahasan": "Lawan kata terang adalah gelap.", "id": "S017"}, {"mapel": "Bahasa Indonesia", "topik": "Kosakata: Sinonim, Antonim & Makna", "soal": "Sinonim kata “memperoleh” adalah …", "pilihan": ["memberikan", "mendapatkan", "menghilangkan", "menolak"], "jawaban": 1, "pembahasan": "Memperoleh bersinonim dengan mendapatkan.", "id": "S018"}, {"mapel": "Bahasa Indonesia", "topik": "Kata Baku, Ejaan & Tanda Baca", "soal": "Bentuk baku kata “apotik” adalah …", "pilihan": ["apotik", "apoteck", "apotek", "apotiek"], "jawaban": 2, "pembahasan": "Bentuk baku menurut KBBI adalah apotek.", "id": "S019"}, {"mapel": "Bahasa Indonesia", "topik": "Kata Baku, Ejaan & Tanda Baca", "soal": "Bentuk baku kata “ijin” adalah …", "pilihan": ["ijin", "izzin", "ijen", "izin"], "jawaban": 3, "pembahasan": "Bentuk baku adalah izin.", "id": "S020"}, {"mapel": "Bahasa Indonesia", "topik": "Kata Baku, Ejaan & Tanda Baca", "soal": "Bentuk baku kata “jaman” adalah …", "pilihan": ["zaman", "jaman", "jamann", "dzaman"], "jawaban": 0, "pembahasan": "Bentuk baku adalah zaman.", "id": "S021"}, {"mapel": "Bahasa Indonesia", "topik": "Kata Baku, Ejaan & Tanda Baca", "soal": "Bentuk baku kata “praktek” adalah …", "pilihan": ["praktek", "praktik", "pratek", "praktiek"], "jawaban": 1, "pembahasan": "Bentuk baku adalah praktik.", "id": "S022"}, {"mapel": "Bahasa Indonesia", "topik": "Kata Baku, Ejaan & Tanda Baca", "soal": "Bentuk baku kata “nasehat” adalah …", "pilihan": ["nasehat", "nasehatt", "nasihat", "nasiehat"], "jawaban": 2, "pembahasan": "Bentuk baku adalah nasihat.", "id": "S023"}, {"mapel": "Bahasa Indonesia", "topik": "Kata Baku, Ejaan & Tanda Baca", "soal": "Kalimat dengan huruf kapital yang benar adalah …", "pilihan": ["sari tinggal di kota kediri.", "Sari Tinggal di Kota Kediri.", "SARI tinggal di kota kediri.", "Sari tinggal di Kota Kediri."], "jawaban": 3, "pembahasan": "Nama orang dan nama kota diawali huruf kapital.", "id": "S024"}, {"mapel": "Bahasa Indonesia", "topik": "Kata Baku, Ejaan & Tanda Baca", "soal": "Kalimat tanya yang benar adalah …", "pilihan": ["Kapan kita berangkat?", "Kapan kita berangkat.", "Kapan kita berangkat!", "Kapan kita berangkat,"], "jawaban": 0, "pembahasan": "Kalimat tanya diakhiri tanda tanya.", "id": "S025"}, {"mapel": "Bahasa Indonesia", "topik": "Kata Baku, Ejaan & Tanda Baca", "soal": "Penulisan bilangan 250 dengan huruf yang benar adalah …", "pilihan": ["dua ratus limapuluh", "dua ratus lima puluh", "dua ratus lima-puluh", "dua ratus 50"], "jawaban": 1, "pembahasan": "250 ditulis dua ratus lima puluh.", "id": "S026"}, {"mapel": "Bahasa Indonesia", "topik": "Kata Baku, Ejaan & Tanda Baca", "soal": "Kalimat dengan tanda baca yang benar adalah …", "pilihan": ["Ibu membeli beras gula dan telur.", "Ibu membeli, beras gula, dan telur.", "Ibu membeli beras, gula, dan telur.", "Ibu membeli beras, gula dan, telur."], "jawaban": 2, "pembahasan": "Unsur perincian dipisahkan tanda koma.", "id": "S027"}, {"mapel": "Bahasa Indonesia", "topik": "Kalimat Efektif & Jenis Kalimat", "soal": "Kalimat perintah terdapat pada …", "pilihan": ["Pintu itu tertutup rapat.", "Siapa yang menutup pintu?", "Pintu kelas dicat biru.", "Tolong tutup pintu itu!"], "jawaban": 3, "pembahasan": "Kalimat perintah berisi suruhan atau permintaan.", "id": "S028"}, {"mapel": "Bahasa Indonesia", "topik": "Kalimat Efektif & Jenis Kalimat", "soal": "Kalimat yang efektif adalah …", "pilihan": ["Adik memanjat pohon.", "Adik naik ke atas pohon.", "Para siswa-siswa berkumpul di lapangan.", "Ia turun ke bawah tangga."], "jawaban": 0, "pembahasan": "Kalimat efektif tidak memakai kata yang mubazir.", "id": "S029"}, {"mapel": "Bahasa Indonesia", "topik": "Kalimat Efektif & Jenis Kalimat", "soal": "Subjek kalimat “Ibu memasak nasi di dapur.” adalah …", "pilihan": ["memasak", "Ibu", "nasi", "di dapur"], "jawaban": 1, "pembahasan": "Subjek adalah pelaku perbuatan, yaitu Ibu.", "id": "S030"}, {"mapel": "Bahasa Indonesia", "topik": "Kalimat Efektif & Jenis Kalimat", "soal": "Predikat kalimat “Burung terbang di langit.” adalah …", "pilihan": ["burung", "di langit", "terbang", "langit"], "jawaban": 2, "pembahasan": "Predikat adalah perbuatan subjek, yaitu terbang.", "id": "S031"}, {"mapel": "Bahasa Indonesia", "topik": "Kalimat Efektif & Jenis Kalimat", "soal": "Kalimat tanya terdapat pada …", "pilihan": ["Rumahku dekat sekolah.", "Ayo pergi ke rumahku!", "Rumah itu sangat besar.", "Di mana rumahmu?"], "jawaban": 3, "pembahasan": "Kalimat tanya menanyakan sesuatu dan diakhiri tanda tanya.", "id": "S032"}, {"mapel": "Bahasa Indonesia", "topik": "Kalimat Efektif & Jenis Kalimat", "soal": "Objek kalimat “Rina membaca buku cerita.” adalah …", "pilihan": ["buku cerita", "Rina", "membaca", "di perpustakaan"], "jawaban": 0, "pembahasan": "Objek adalah yang dikenai perbuatan membaca, yaitu buku cerita.", "id": "S033"}, {"mapel": "Bahasa Indonesia", "topik": "Kalimat Efektif & Jenis Kalimat", "soal": "Kalimat berita terdapat pada …", "pilihan": ["Ayo pergi ke kebun binatang!", "Kemarin kami pergi ke kebun binatang.", "Kapan kita pergi?", "Tolong belikan tiket!"], "jawaban": 1, "pembahasan": "Kalimat berita menyampaikan informasi.", "id": "S034"}, {"mapel": "Bahasa Indonesia", "topik": "Kalimat Efektif & Jenis Kalimat", "soal": "“Dina terlambat masuk kelas … bangun kesiangan.” Kata penghubung yang tepat adalah …", "pilihan": ["tetapi", "atau", "karena", "dan"], "jawaban": 2, "pembahasan": "Karena menghubungkan sebab dan akibat.", "id": "S035"}, {"mapel": "Bahasa Indonesia", "topik": "Kalimat Efektif & Jenis Kalimat", "soal": "Kalimat ajakan terdapat pada …", "pilihan": ["Kita belajar bersama kemarin.", "Mengapa kita belajar?", "Belajar itu menyenangkan.", "Ayo kita belajar bersama!"], "jawaban": 3, "pembahasan": "Kalimat ajakan ditandai kata ayo atau mari.", "id": "S036"}, {"mapel": "Bahasa Indonesia", "topik": "Unsur Cerita & Jenis Teks", "soal": "Tokoh utama dalam cerita “Kancil dan Buaya” adalah …", "pilihan": ["Kancil", "Buaya", "Pak Tani", "Harimau"], "jawaban": 0, "pembahasan": "Kancil adalah tokoh utama yang menggerakkan cerita.", "id": "S037"}, {"mapel": "Bahasa Indonesia", "topik": "Unsur Cerita & Jenis Teks", "soal": "Bacaan: “Di tepi sungai, Kancil berdiri memandang air yang mengalir.” Latar tempat bacaan tersebut adalah …", "pilihan": ["hutan lebat", "tepi sungai", "sawah", "pegunungan"], "jawaban": 1, "pembahasan": "Peristiwa terjadi di tepi sungai.", "id": "S038"}, {"mapel": "Bahasa Indonesia", "topik": "Unsur Cerita & Jenis Teks", "soal": "Amanat cerita “Semut dan Belalang” adalah …", "pilihan": ["bersenang-senang sepanjang hari", "bergantung pada orang lain", "rajin bekerja dan bersiap menghadapi masa sulit", "menunda pekerjaan"], "jawaban": 2, "pembahasan": "Semut yang rajin bersiap dapat bertahan saat musim sulit.", "id": "S039"}, {"mapel": "Bahasa Indonesia", "topik": "Unsur Cerita & Jenis Teks", "soal": "Teks iklan bertujuan untuk …", "pilihan": ["menceritakan kisah hewan", "melaporkan hasil pengamatan", "menjelaskan langkah membuat sesuatu", "menawarkan barang atau jasa kepada pembaca"], "jawaban": 3, "pembahasan": "Iklan bertujuan menawarkan barang atau jasa.", "id": "S040"}, {"mapel": "Bahasa Indonesia", "topik": "Unsur Cerita & Jenis Teks", "soal": "Isi pantun terdapat pada baris …", "pilihan": ["ketiga dan keempat", "pertama dan kedua", "pertama dan ketiga", "kedua dan keempat"], "jawaban": 0, "pembahasan": "Baris 1–2 adalah sampiran, baris 3–4 adalah isi.", "id": "S041"}, {"mapel": "Bahasa Indonesia", "topik": "Unsur Cerita & Jenis Teks", "soal": "Cerita fabel adalah cerita tentang …", "pilihan": ["pahlawan zaman dahulu", "hewan yang berperilaku seperti manusia", "kehidupan di luar angkasa", "asal usul suatu tempat"], "jawaban": 1, "pembahasan": "Fabel adalah cerita hewan yang berperilaku seperti manusia.", "id": "S042"}, {"mapel": "Bahasa Indonesia", "topik": "Unsur Cerita & Jenis Teks", "soal": "“Rina selalu menolong teman yang sedang kesulitan.” Watak Rina adalah …", "pilihan": ["sombong", "pemalas", "baik hati dan suka menolong", "penakut"], "jawaban": 2, "pembahasan": "Rina suka menolong, jadi wataknya baik hati.", "id": "S043"}, {"mapel": "Bahasa Indonesia", "topik": "Unsur Cerita & Jenis Teks", "soal": "Teks yang berisi hasil pengamatan terhadap suatu benda atau peristiwa disebut teks …", "pilihan": ["dongeng", "iklan", "pantun", "laporan hasil observasi"], "jawaban": 3, "pembahasan": "Teks laporan hasil observasi berisi hasil pengamatan.", "id": "S044"}, {"mapel": "Bahasa Indonesia", "topik": "Unsur Cerita & Jenis Teks", "soal": "Kumpulan baris dalam puisi disebut …", "pilihan": ["bait", "paragraf", "bab", "alinea"], "jawaban": 0, "pembahasan": "Kumpulan baris dalam puisi disebut bait.", "id": "S045"}, {"mapel": "Matematika", "topik": "Bilangan Bulat & Operasi Hitung", "soal": "Hasil dari 125 + 37 × 4 adalah …", "pilihan": ["648", "273", "263", "283"], "jawaban": 1, "pembahasan": "Perkalian dikerjakan dulu: 37 × 4 = 148, lalu 125 + 148 = 273.", "id": "S046"}, {"mapel": "Matematika", "topik": "Bilangan Bulat & Operasi Hitung", "soal": "Hasil dari (-15) + 28 adalah …", "pilihan": ["-13", "43", "13", "-43"], "jawaban": 2, "pembahasan": "-15 + 28 = 13.", "id": "S047"}, {"mapel": "Matematika", "topik": "Bilangan Bulat & Operasi Hitung", "soal": "Hasil dari 144 : 12 + 9 adalah …", "pilihan": ["12", "30", "18", "21"], "jawaban": 3, "pembahasan": "Pembagian dulu: 144 : 12 = 12, lalu 12 + 9 = 21.", "id": "S048"}, {"mapel": "Matematika", "topik": "Bilangan Bulat & Operasi Hitung", "soal": "KPK dari 12 dan 18 adalah …", "pilihan": ["36", "6", "24", "72"], "jawaban": 0, "pembahasan": "Kelipatan persekutuan terkecil 12 dan 18 adalah 36.", "id": "S049"}, {"mapel": "Matematika", "topik": "Bilangan Bulat & Operasi Hitung", "soal": "FPB dari 24 dan 36 adalah …", "pilihan": ["6", "12", "18", "72"], "jawaban": 1, "pembahasan": "Faktor persekutuan terbesar 24 dan 36 adalah 12.", "id": "S050"}, {"mapel": "Matematika", "topik": "Bilangan Bulat & Operasi Hitung", "soal": "Hasil dari 2³ + 3² adalah …", "pilihan": ["12", "25", "17", "14"], "jawaban": 2, "pembahasan": "2³ = 8 dan 3² = 9, jadi 8 + 9 = 17.", "id": "S051"}, {"mapel": "Matematika", "topik": "Bilangan Bulat & Operasi Hitung", "soal": "Suhu mula-mula -5°C. Suhu naik 12°C. Suhu sekarang adalah …", "pilihan": ["-7°C", "17°C", "-17°C", "7°C"], "jawaban": 3, "pembahasan": "-5 + 12 = 7, jadi suhu sekarang 7°C.", "id": "S052"}, {"mapel": "Matematika", "topik": "Bilangan Bulat & Operasi Hitung", "soal": "Hasil dari 1.250 - 375 + 90 adalah …", "pilihan": ["965", "875", "785", "1.065"], "jawaban": 0, "pembahasan": "1.250 - 375 = 875, lalu 875 + 90 = 965.", "id": "S053"}, {"mapel": "Matematika", "topik": "Bilangan Bulat & Operasi Hitung", "soal": "Bilangan terbesar di antara -8, 0, -3, dan 5 adalah …", "pilihan": ["-8", "5", "0", "-3"], "jawaban": 1, "pembahasan": "Bilangan positif 5 lebih besar daripada 0 dan bilangan negatif.", "id": "S054"}, {"mapel": "Matematika", "topik": "Pecahan, Desimal & Persen", "soal": "Hasil dari 3/4 + 1/2 adalah …", "pilihan": ["4/6", "1/4", "1 1/4", "1 1/2"], "jawaban": 2, "pembahasan": "1/2 = 2/4, jadi 3/4 + 2/4 = 5/4 = 1 1/4.", "id": "S055"}, {"mapel": "Matematika", "topik": "Pecahan, Desimal & Persen", "soal": "Hasil dari 2/3 × 9 adalah …", "pilihan": ["3", "9", "18", "6"], "jawaban": 3, "pembahasan": "2/3 × 9 = 18/3 = 6.", "id": "S056"}, {"mapel": "Matematika", "topik": "Pecahan, Desimal & Persen", "soal": "Bentuk persen dari 0,75 adalah …", "pilihan": ["75%", "7,5%", "750%", "0,75%"], "jawaban": 0, "pembahasan": "0,75 × 100% = 75%.", "id": "S057"}, {"mapel": "Matematika", "topik": "Pecahan, Desimal & Persen", "soal": "Hasil dari 5/8 - 1/4 adalah …", "pilihan": ["4/8", "3/8", "1/8", "5/8"], "jawaban": 1, "pembahasan": "1/4 = 2/8, jadi 5/8 - 2/8 = 3/8.", "id": "S058"}, {"mapel": "Matematika", "topik": "Pecahan, Desimal & Persen", "soal": "20% dari 150 adalah …", "pilihan": ["20", "50", "30", "300"], "jawaban": 2, "pembahasan": "20/100 × 150 = 30.", "id": "S059"}, {"mapel": "Matematika", "topik": "Pecahan, Desimal & Persen", "soal": "Bentuk desimal dari 3/5 adalah …", "pilihan": ["0,3", "0,5", "3,5", "0,6"], "jawaban": 3, "pembahasan": "3/5 = 6/10 = 0,6.", "id": "S060"}, {"mapel": "Matematika", "topik": "Pecahan, Desimal & Persen", "soal": "Hasil dari 1 1/2 : 1/4 adalah …", "pilihan": ["6", "3/8", "4", "2"], "jawaban": 0, "pembahasan": "1 1/2 : 1/4 = 3/2 × 4 = 6.", "id": "S061"}, {"mapel": "Matematika", "topik": "Pecahan, Desimal & Persen", "soal": "Bentuk paling sederhana dari 12/18 adalah …", "pilihan": ["3/4", "2/3", "1/3", "5/6"], "jawaban": 1, "pembahasan": "12/18 dibagi 6/6 menjadi 2/3.", "id": "S062"}, {"mapel": "Matematika", "topik": "Pecahan, Desimal & Persen", "soal": "Ibu membeli 2,5 kg gula. Gula dipakai 0,75 kg. Sisa gula Ibu adalah …", "pilihan": ["1,25 kg", "2,25 kg", "1,75 kg", "3,25 kg"], "jawaban": 2, "pembahasan": "2,5 - 0,75 = 1,75 kg.", "id": "S063"}, {"mapel": "Matematika", "topik": "Geometri: Bangun Datar & Ruang", "soal": "Luas persegi dengan sisi 12 cm adalah …", "pilihan": ["48 cm²", "124 cm²", "24 cm²", "144 cm²"], "jawaban": 3, "pembahasan": "Luas persegi = sisi × sisi = 12 × 12 = 144 cm².", "id": "S064"}, {"mapel": "Matematika", "topik": "Geometri: Bangun Datar & Ruang", "soal": "Keliling persegi panjang dengan panjang 15 cm dan lebar 8 cm adalah …", "pilihan": ["46 cm", "23 cm", "120 cm", "56 cm"], "jawaban": 0, "pembahasan": "Keliling = 2 × (15 + 8) = 46 cm.", "id": "S065"}, {"mapel": "Matematika", "topik": "Geometri: Bangun Datar & Ruang", "soal": "Luas segitiga dengan alas 10 cm dan tinggi 6 cm adalah …", "pilihan": ["60 cm²", "30 cm²", "16 cm²", "36 cm²"], "jawaban": 1, "pembahasan": "Luas segitiga = 1/2 × 10 × 6 = 30 cm².", "id": "S066"}, {"mapel": "Matematika", "topik": "Geometri: Bangun Datar & Ruang", "soal": "Volume kubus dengan rusuk 5 cm adalah …", "pilihan": ["25 cm³", "75 cm³", "125 cm³", "150 cm³"], "jawaban": 2, "pembahasan": "Volume kubus = 5 × 5 × 5 = 125 cm³.", "id": "S067"}, {"mapel": "Matematika", "topik": "Geometri: Bangun Datar & Ruang", "soal": "Volume balok dengan panjang 6 cm, lebar 4 cm, dan tinggi 3 cm adalah …", "pilihan": ["13 cm³", "36 cm³", "26 cm³", "72 cm³"], "jawaban": 3, "pembahasan": "Volume balok = 6 × 4 × 3 = 72 cm³.", "id": "S068"}, {"mapel": "Matematika", "topik": "Geometri: Bangun Datar & Ruang", "soal": "Luas lingkaran dengan jari-jari 7 cm (π = 22/7) adalah …", "pilihan": ["154 cm²", "44 cm²", "616 cm²", "49 cm²"], "jawaban": 0, "pembahasan": "Luas lingkaran = 22/7 × 7 × 7 = 154 cm².", "id": "S069"}, {"mapel": "Matematika", "topik": "Geometri: Bangun Datar & Ruang", "soal": "Keliling lingkaran dengan jari-jari 14 cm (π = 22/7) adalah …", "pilihan": ["44 cm", "88 cm", "176 cm", "154 cm"], "jawaban": 1, "pembahasan": "Keliling = 2 × 22/7 × 14 = 88 cm.", "id": "S070"}, {"mapel": "Matematika", "topik": "Geometri: Bangun Datar & Ruang", "soal": "Sebuah segitiga memiliki sudut 50° dan 60°. Besar sudut ketiga adalah …", "pilihan": ["60°", "80°", "70°", "110°"], "jawaban": 2, "pembahasan": "Jumlah sudut segitiga 180°, jadi sudut ketiga = 180 - 50 - 60 = 70°.", "id": "S071"}, {"mapel": "Matematika", "topik": "Geometri: Bangun Datar & Ruang", "soal": "Luas trapesium dengan sisi sejajar 8 cm dan 12 cm serta tinggi 5 cm adalah …", "pilihan": ["100 cm²", "40 cm²", "60 cm²", "50 cm²"], "jawaban": 3, "pembahasan": "Luas trapesium = (8 + 12) : 2 × 5 = 50 cm².", "id": "S072"}, {"mapel": "Matematika", "topik": "Pengukuran & Perbandingan", "soal": "2,5 km sama dengan …", "pilihan": ["2.500 m", "250 m", "25.000 m", "2,5 m"], "jawaban": 0, "pembahasan": "1 km = 1.000 m, jadi 2,5 km = 2.500 m.", "id": "S073"}, {"mapel": "Matematika", "topik": "Pengukuran & Perbandingan", "soal": "3 jam sama dengan …", "pilihan": ["30 menit", "180 menit", "300 menit", "120 menit"], "jawaban": 1, "pembahasan": "1 jam = 60 menit, jadi 3 jam = 180 menit.", "id": "S074"}, {"mapel": "Matematika", "topik": "Pengukuran & Perbandingan", "soal": "5 kg sama dengan …", "pilihan": ["500 g", "50.000 g", "5.000 g", "5 g"], "jawaban": 2, "pembahasan": "1 kg = 1.000 g, jadi 5 kg = 5.000 g.", "id": "S075"}, {"mapel": "Matematika", "topik": "Pengukuran & Perbandingan", "soal": "Bentuk paling sederhana perbandingan 12 : 18 adalah …", "pilihan": ["3 : 2", "1 : 2", "2 : 5", "2 : 3"], "jawaban": 3, "pembahasan": "12 : 18 dibagi 6 menjadi 2 : 3.", "id": "S076"}, {"mapel": "Matematika", "topik": "Pengukuran & Perbandingan", "soal": "Sebuah mobil menempuh 120 km dalam 2 jam. Kecepatan rata-rata mobil adalah …", "pilihan": ["60 km/jam", "40 km/jam", "120 km/jam", "240 km/jam"], "jawaban": 0, "pembahasan": "Kecepatan = 120 : 2 = 60 km/jam.", "id": "S077"}, {"mapel": "Matematika", "topik": "Pengukuran & Perbandingan", "soal": "Jarak dua kota pada peta 3 cm. Skala peta 1 : 100.000. Jarak sebenarnya adalah …", "pilihan": ["300 m", "3 km", "30 km", "300 km"], "jawaban": 1, "pembahasan": "Jarak sebenarnya = 3 × 100.000 cm = 300.000 cm = 3 km.", "id": "S078"}, {"mapel": "Matematika", "topik": "Pengukuran & Perbandingan", "soal": "2,5 liter sama dengan …", "pilihan": ["250 ml", "25.000 ml", "2.500 ml", "2,5 ml"], "jawaban": 2, "pembahasan": "1 liter = 1.000 ml, jadi 2,5 liter = 2.500 ml.", "id": "S079"}, {"mapel": "Matematika", "topik": "Pengukuran & Perbandingan", "soal": "Harga 3 buku adalah Rp45.000. Harga 1 buku adalah …", "pilihan": ["Rp12.000", "Rp20.000", "Rp135.000", "Rp15.000"], "jawaban": 3, "pembahasan": "Harga 1 buku = 45.000 : 3 = Rp15.000.", "id": "S080"}, {"mapel": "Matematika", "topik": "Pengukuran & Perbandingan", "soal": "90 menit sama dengan …", "pilihan": ["1,5 jam", "0,9 jam", "1 jam", "2 jam"], "jawaban": 0, "pembahasan": "90 : 60 = 1,5 jam.", "id": "S081"}, {"mapel": "Matematika", "topik": "Data & Peluang Sederhana", "soal": "Rata-rata (mean) data 6, 8, 10, 12 adalah …", "pilihan": ["8", "9", "10", "36"], "jawaban": 1, "pembahasan": "Jumlah data 36 dibagi 4 = 9.", "id": "S082"}, {"mapel": "Matematika", "topik": "Data & Peluang Sederhana", "soal": "Median data 3, 5, 7, 9, 11 adalah …", "pilihan": ["5", "9", "7", "35"], "jawaban": 2, "pembahasan": "Nilai tengah data terurut adalah 7.", "id": "S083"}, {"mapel": "Matematika", "topik": "Data & Peluang Sederhana", "soal": "Modus data 4, 5, 5, 6, 7, 5 adalah …", "pilihan": ["4", "6", "7", "5"], "jawaban": 3, "pembahasan": "Nilai 5 muncul paling sering, yaitu 3 kali.", "id": "S084"}, {"mapel": "Matematika", "topik": "Data & Peluang Sederhana", "soal": "Nilai ulangan Dina: 70, 80, 90. Rata-rata nilai Dina adalah …", "pilihan": ["80", "70", "90", "240"], "jawaban": 0, "pembahasan": "Jumlah nilai 240 dibagi 3 = 80.", "id": "S085"}, {"mapel": "Matematika", "topik": "Data & Peluang Sederhana", "soal": "Penjualan kue: Senin 10, Selasa 15, Rabu 12. Hari dengan penjualan terbanyak adalah …", "pilihan": ["Senin", "Selasa", "Rabu", "Kamis"], "jawaban": 1, "pembahasan": "Penjualan Selasa 15 adalah yang terbanyak.", "id": "S086"}, {"mapel": "Matematika", "topik": "Data & Peluang Sederhana", "soal": "Peluang muncul sisi angka pada pelemparan sebuah koin adalah …", "pilihan": ["1/4", "1", "1/2", "2"], "jawaban": 2, "pembahasan": "Ada 1 sisi angka dari 2 sisi koin, jadi peluangnya 1/2.", "id": "S087"}, {"mapel": "Matematika", "topik": "Data & Peluang Sederhana", "soal": "Median data 2, 4, 6, 8 adalah …", "pilihan": ["4", "6", "20", "5"], "jawaban": 3, "pembahasan": "Dua nilai tengah 4 dan 6 dirata-rata menjadi 5.", "id": "S088"}, {"mapel": "Matematika", "topik": "Data & Peluang Sederhana", "soal": "Frekuensi siswa gemar olahraga: sepak bola 5, basket 7, renang 3. Jumlah seluruh siswa adalah …", "pilihan": ["15", "12", "10", "35"], "jawaban": 0, "pembahasan": "5 + 7 + 3 = 15 siswa.", "id": "S089"}, {"mapel": "Matematika", "topik": "Data & Peluang Sederhana", "soal": "Modus data 2, 3, 3, 4, 4, 4, 5 adalah …", "pilihan": ["3", "4", "5", "2"], "jawaban": 1, "pembahasan": "Nilai 4 muncul paling sering, yaitu 3 kali.", "id": "S090"}], "gratis_topik": {"Bahasa Indonesia": "Memahami Isi Bacaan", "Matematika": "Bilangan Bulat & Operasi Hitung"}};
+const KODE_HASH = ["312bf8355e5678705a82c86a2fdfb16b2e0aa7c4a46f39fba75b5faaabdafe4f", "0249e33fe56045c05b0d0c101f648efb50181a152008c449f889ce169d4c6955", "763787ed506773d536c4eebb561043ab8d17c0564d1879d49b7831582b8b9d14", "694f162386c131382065750f832a820bc21c0d8c4ae0c8d3078bfbbd693e99d9", "5eccd2face788acb9901e568f8855bdab9a2b37c93a4fd7e2cc7b36355ca185c", "ee5ce41ae45f68839590ef4709c57438284c67bcf092d23b99df5ae0937d2b21", "c83c4ff28cb2fc3961b427bcb70796e1f1d05db14444f0caad96b5160b4f67de", "1447d4af9c912619991e60adb4b4bbb41dc47adc8ce42d381515b3ff23dbaa2a", "821ffb47281e1f98a5abe65ae2cf26c3bf533dc22fd1753fb86fa18d3e933bda", "f1a91b3f5480caedab89336858252ed34ec1c6c97496d9de0900bdc0739603f3", "78044e6437b6208c4125e48416018dcfb15fca45328ad5e2b265321de2e74c23", "283ce47932567b52facffc5f3302d53188738a1a471ff814a7b84d226f161743", "45242e3d8c452e737fa21753aff0b0e8a68e8dc27197afc41e4ccf2215d5f3e9", "ade623365d353a43a7bdd29d02f0966b61a4692811f069bef515856d2f5b254e", "c4086a10b99d246899c462df206eeece908a83e6ba251549943f18d56d76efa9", "dd9cd225abed7c8d62d8084bb5d367f542a5850f9427d6c9049655599d2d86d4", "85341ba657a91568bdf6ef400277bad3df59786570fc2ad32d9198d2a7d5ff66", "251108e893dc95b21fee85ad305852d9352260d1aa98660d337624f33c1c446e", "fff5c1413f73500f5f054b75435fd59be9b6adb28d0ed38ef4f05e3ea6ae61e6", "1c6fe7bea89c7be639fa048a923337e42c5471b15e3524e8f4e00b7cbd19e10a"];
+const HARGA = "Rp29.000";
+const LINK_BELI = "https://linktr.ee/awwanmahda";
+const FAKTA = {
+  "Bahasa Indonesia": "Tips membaca: cari kalimat utama di awal atau akhir paragraf untuk menemukan ide pokok.",
+  "Matematika": "Tips berhitung: kerjakan perkalian dan pembagian sebelum penjumlahan dan pengurangan."
+};
+async function sha256hex(str){
+  if (window.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+  }
+  return sha256js(str);
+}
+function sha256js(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const bytes=[]; const utf8=unescape(encodeURIComponent(ascii));
+  for(let i=0;i<utf8.length;i++) bytes.push(utf8.charCodeAt(i));
+  const bitLen=bytes.length*8; bytes.push(0x80);
+  while((bytes.length%64)!==56) bytes.push(0);
+  for(let i=7;i>=0;i--) bytes.push(Math.floor(bitLen/Math.pow(2,i*8))%256);
+  for(let b=0;b<bytes.length;b+=64){
+    const w=new Array(64);
+    for(let t=0;t<16;t++) w[t]=(bytes[b+t*4]<<24)|(bytes[b+t*4+1]<<16)|(bytes[b+t*4+2]<<8)|bytes[b+t*4+3];
+    for(let t=16;t<64;t++){const s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);const s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);w[t]=(w[t-16]+s0+w[t-7]+s1)|0;}
+    let [a,bb,c,d,e,f,g,h]=H;
+    for(let t=0;t<64;t++){const S1=rr(e,6)^rr(e,11)^rr(e,25);const ch=(e&f)^(~e&g);const t1=(h+S1+ch+K[t]+w[t])|0;const S0=rr(a,2)^rr(a,13)^rr(a,22);const mj=(a&bb)^(a&c)^(bb&c);const t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;}
+    H=[(H[0]+a)|0,(H[1]+bb)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
+}
+let mapelAktif = "Bahasa Indonesia";
+let terbuka = false;
+let progres = {};
+let sesi = null;
+try { terbuka = localStorage.getItem("tka6_terbuka") === "1"; } catch(e){}
+try { progres = JSON.parse(localStorage.getItem("tka6_progres") || "{}"); } catch(e){ progres = {}; }
+const app = document.getElementById("app");
+function simpan(){ try { localStorage.setItem("tka6_progres", JSON.stringify(progres)); localStorage.setItem("tka6_terbuka", terbuka ? "1" : "0"); } catch(e){} }
+function esc(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function soalMapel(m){ return DATA.soal.filter(s => s.mapel === m); }
+function topikMapel(m){ const t=[]; soalMapel(m).forEach(s=>{ if(!t.includes(s.topik)) t.push(s.topik); }); return t; }
+function gratisTopik(m,t){ return DATA.gratis_topik[m] === t; }
+function acak(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function tampilBeranda(){
+  let h = `<div class="fakta"><b>Tips ${esc(mapelAktif)}:</b> ${esc(FAKTA[mapelAktif])}</div>`;
+  h += `<div class="mapel-row">${["Bahasa Indonesia","Matematika"].map(m=>`<button class="mapel-btn ${m===mapelAktif?"aktif":""}" onclick="pilihMapel('${m}')">${m}</button>`).join("")}</div>`;
+  h += `<button class="btn" onclick="mulaiTryout()">⚡ Tryout Mini Gratis (10 soal campuran)</button>`;
+  topikMapel(mapelAktif).forEach(t=>{
+    const kunci = !gratisTopik(mapelAktif,t) && !terbuka;
+    const p = progres[mapelAktif+"|"+t];
+    const n = soalMapel(mapelAktif).filter(s=>s.topik===t).length;
+    h += `<button class="topik" onclick="bukaTopik('${esc(t)}')"><span><b>${esc(t)}</b><span class="kecil">${n} soal${p?` · skor terbaik ${p}%`:""}</span>${p?`<span class="bar"><i class="${p>=75?"":(p>=50?"sedang":"rendah")}" style="width:${p}%"></i></span>`:""}</span><span class="pil ${kunci?"kunci":"gratis"}">${kunci?"🔒 Terkunci":"Gratis"}</span></button>`;
+  });
+  h += `<div class="card"><h2 style="margin-top:0">🔓 Buka Semua Topik</h2>`;
+  if (terbuka){
+    h += `<p class="pesan ok">Kode akses aktif. Semua topik terbuka. Selamat berlatih!</p>`;
+  } else {
+    h += `<p class="harga">Paket penuh <b>${HARGA}</b> sekali bayar</p>
+    <a class="beli" href="${LINK_BELI}" target="_blank" rel="noopener">Beli Kode Akses</a>
+    <input type="text" id="inpKode" placeholder="Masukkan kode akses" autocomplete="off">
+    <button class="btn sekunder" onclick="cekKode()">Buka dengan Kode</button>
+    <p class="pesan" id="pesanKode"></p>`;
+  }
+  h += `</div><button class="btn sekunder" onclick="tampilAnalisis()">📊 Lihat Kemajuanku</button>`;
+  app.innerHTML = h;
+}
+function pilihMapel(m){ mapelAktif = m; tampilBeranda(); }
+async function cekKode(){
+  const inp = document.getElementById("inpKode"); const pesan = document.getElementById("pesanKode");
+  const kode = (inp.value || "").trim().toUpperCase();
+  if (!kode){ pesan.textContent = "Isi kode akses dulu ya."; pesan.className = "pesan gagal"; return; }
+  const h = await sha256hex(kode);
+  if (KODE_HASH.includes(h)){ terbuka = true; simpan(); tampilBeranda(); }
+  else { pesan.textContent = "Kode tidak cocok. Periksa lagi tulisannya."; pesan.className = "pesan gagal"; }
+}
+function bukaTopik(t){
+  if (!gratisTopik(mapelAktif,t) && !terbuka){ tampilBeranda(); const el=document.getElementById("inpKode"); if(el) el.focus(); return; }
+  sesi = {judul: mapelAktif + " — " + t, soal: soalMapel(mapelAktif).filter(s=>s.topik===t), idx: 0, benar: 0, kunci: mapelAktif+"|"+t, jawabUser: []};
+  tampilSoal();
+}
+function mulaiTryout(){
+  const bebasBI = soalMapel("Bahasa Indonesia").filter(s=>gratisTopik("Bahasa Indonesia",s.topik) || terbuka);
+  const bebasMTK = soalMapel("Matematika").filter(s=>gratisTopik("Matematika",s.topik) || terbuka);
+  sesi = {judul: "Tryout Mini Campuran", soal: acak(acak(bebasBI).slice(0,5).concat(acak(bebasMTK).slice(0,5))), idx: 0, benar: 0, kunci: null, jawabUser: []};
+  tampilSoal();
+}
+function tampilSoal(){
+  const q = sesi.soal[sesi.idx];
+  let h = `<div class="card"><p class="progres-teks">${esc(sesi.judul)} · Soal ${sesi.idx+1} dari ${sesi.soal.length}</p>
+  <div class="bar"><i style="width:${Math.round(sesi.idx/sesi.soal.length*100)}%"></i></div>
+  <p class="soal-teks">${esc(q.soal)}</p>`;
+  q.pilihan.forEach((p,i)=>{ h += `<button class="opsi" id="opsi${i}" onclick="jawab(${i})">${"ABCD"[i]}. ${esc(p)}</button>`; });
+  h += `<div id="umpan"></div></div>`;
+  app.innerHTML = h;
+}
+function jawab(i){
+  const q = sesi.soal[sesi.idx];
+  sesi.jawabUser.push(i);
+  const benar = i === q.jawaban;
+  if (benar) sesi.benar++;
+  q.pilihan.forEach((p,j)=>{
+    const el = document.getElementById("opsi"+j);
+    el.disabled = true;
+    if (j === q.jawaban) el.classList.add("benar");
+    else if (j === i) el.classList.add("salah");
+  });
+  const u = document.getElementById("umpan");
+  u.innerHTML = `<div class="bahas"><b>${benar?"✅ Benar!":"❌ Belum tepat."}</b> Jawaban: ${"ABCD"[q.jawaban]}. ${esc(q.pilihan[q.jawaban])}<br>${esc(q.pembahasan)}</div>
+  <button class="btn" onclick="lanjut()">${sesi.idx+1 < sesi.soal.length ? "Soal Berikutnya" : "Lihat Hasil"}</button>`;
+}
+function lanjut(){ sesi.idx++; if (sesi.idx < sesi.soal.length) tampilSoal(); else selesai(); }
+function selesai(){
+  const total = sesi.soal.length;
+  const nilai = Math.round(sesi.benar/total*100);
+  if (sesi.kunci){
+    const lama = progres[sesi.kunci] || 0;
+    if (nilai > lama) progres[sesi.kunci] = nilai;
+    simpan();
+  }
+  let h = `<div class="card"><h2 style="text-align:center;margin-top:0">${esc(sesi.judul)}</h2>
+  <div class="skor-besar">${nilai}</div>
+  <p style="text-align:center">Benar ${sesi.benar} dari ${total} soal</p>`;
+  sesi.soal.forEach((q,i)=>{
+    const u = sesi.jawabUser[i];
+    h += `<div class="review"><b>${i+1}. ${u===q.jawaban?"✅":"❌"}</b> ${esc(q.soal)}<br><span class="note">Jawaban benar: ${"ABCD"[q.jawaban]}. ${esc(q.pilihan[q.jawaban])} — ${esc(q.pembahasan)}</span></div>`;
+  });
+  h += `<button class="btn" onclick="tampilBeranda()">Kembali ke Beranda</button></div>`;
+  app.innerHTML = h;
+}
+function tampilAnalisis(){
+  let h = `<div class="card"><h2 style="margin-top:0">📊 Kemajuanku</h2><p class="note">Skor terbaik di tiap topik. Bar merah atau kuning artinya topik itu perlu diulang.</p></div>`;
+  ["Bahasa Indonesia","Matematika"].forEach(m=>{
+    h += `<div class="card"><h3 style="margin-top:0">${esc(m)}</h3>`;
+    topikMapel(m).forEach(t=>{
+      const p = progres[m+"|"+t];
+      h += `<p style="margin:10px 0 2px"><b>${esc(t)}</b> — ${p===undefined?"belum dikerjakan":p+"%"}</p>${p!==undefined?`<div class="bar"><i class="${p>=75?"":(p>=50?"sedang":"rendah")}" style="width:${p}%"></i></div>`:""}`;
+    });
+    h += `</div>`;
+  });
+  h += `<button class="btn" onclick="tampilBeranda()">Kembali ke Beranda</button>`;
+  app.innerHTML = h;
+}
+tampilBeranda();
+if ("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>
